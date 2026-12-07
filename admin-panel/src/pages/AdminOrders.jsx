@@ -12,6 +12,7 @@ import {
 
 async function sendOrderNotification(userId, newStatus, orderId) {
   try {
+    // Get user's push token
     const tokenSnapshot = await getDoc(doc(db, "pushTokens", userId));
 
     if (!tokenSnapshot.exists()) {
@@ -28,34 +29,33 @@ async function sendOrderNotification(userId, newStatus, orderId) {
       cancelled: "Your order has been cancelled.",
     };
 
-    const response = await fetch("http://localhost:5000/send-notification", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        pushToken,
-        title: "Califnco Order Update",
-        message: messages[newStatus] || "Your order status has changed.",
-        data: {
-          orderId,
-          orderStatus: newStatus,
+    const response = await fetch(
+      "https://califnco-notification-server.onrender.com/send-notification",
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
         },
-      }),
-    });
+        body: JSON.stringify({
+          to: pushToken,
+          sound: "default",
+          title: "Califnco Order Update",
+          body: messages[newStatus] || "Your order status has changed.",
+          data: {
+            orderId,
+            orderStatus: newStatus,
+          },
+        }),
+      },
+    );
 
     const result = await response.json();
-
     console.log("Notification Response:", result);
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.message || "Notification failed");
-    }
   } catch (error) {
     console.log("Notification Error:", error.message);
   }
 }
-
 function AdminOrders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
