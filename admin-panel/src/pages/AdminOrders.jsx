@@ -39,11 +39,11 @@ async function sendOrderNotification(userId, newStatus, orderId) {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
+
         body: JSON.stringify({
-          to: pushToken,
-          sound: "default",
+          pushToken,
           title: "Califnco Order Update",
-          body: messages[newStatus] || "Your order status has changed.",
+          message: messages[newStatus] || "Your order status has changed.",
           data: {
             orderId,
             orderStatus: newStatus,
