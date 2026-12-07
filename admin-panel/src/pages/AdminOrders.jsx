@@ -21,6 +21,8 @@ async function sendOrderNotification(userId, newStatus, orderId) {
     }
 
     const pushToken = tokenSnapshot.data().pushToken;
+    console.log("Notification User ID:", userId);
+    console.log("Push Token Available:", Boolean(pushToken));
 
     const messages = {
       confirmed: "Your order has been confirmed!",
