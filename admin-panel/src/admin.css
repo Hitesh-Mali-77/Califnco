@@ -1,0 +1,755 @@
+/* =========================================================
+   Califnco Admin Panel - single stylesheet
+   Use:  import "./admin.css";   (in src/main.jsx)
+   - No JSX / className changes needed (structure-based selectors)
+   - Light + dark theme: follows the device setting automatically.
+     Manual override: <html data-theme="light"> or "dark"
+   - Responsive: phone -> tablet -> desktop
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  color-scheme: light;
+
+  --bg: #f2f5f7;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --field: #ffffff;
+  --border: #dde4ea;
+  --border-strong: #c3cfd8;
+
+  --text: #0e1d28;
+  --text-2: #3f505c;
+  --text-3: #5f6f7b;
+
+  --accent: #0a7a8c;
+  --accent-hover: #086574;
+  --accent-ink: #086574;
+  --accent-soft: rgba(10, 122, 140, 0.1);
+  --on-accent: #ffffff;
+
+  --ok-ink: #146c3f;
+  --ok-bg: #e4f4eb;
+  --ok-line: #b5dfc8;
+  --info-ink: #1d5fb8;
+  --info-bg: #e6effb;
+  --info-line: #bcd3f2;
+  --danger-ink: #b3261e;
+  --danger-bg: #fdecea;
+  --danger-line: #f3c4c0;
+
+  --shadow:
+    0 1px 2px rgba(14, 29, 40, 0.06), 0 10px 26px -14px rgba(14, 29, 40, 0.18);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --bar-h: 60px;
+  --gutter: max(24px, calc((100vw - 1180px) / 2 + 24px));
+
+  --font: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a1218;
+  --surface: #111b23;
+  --surface-2: #16222c;
+  --field: #0d171e;
+  --border: #223341;
+  --border-strong: #31485a;
+  --text: #e7eff5;
+  --text-2: #b3c2cd;
+  --text-3: #8ea0ad;
+  --accent: #2db4ca;
+  --accent-hover: #58c9dc;
+  --accent-ink: #62d3e5;
+  --accent-soft: rgba(45, 180, 202, 0.15);
+  --on-accent: #05222a;
+  --ok-ink: #62d59f;
+  --ok-bg: rgba(48, 165, 108, 0.16);
+  --ok-line: rgba(48, 165, 108, 0.4);
+  --info-ink: #82b4f6;
+  --info-bg: rgba(66, 133, 222, 0.17);
+  --info-line: rgba(66, 133, 222, 0.4);
+  --danger-ink: #ff8f86;
+  --danger-bg: rgba(235, 87, 77, 0.16);
+  --danger-line: rgba(235, 87, 77, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0a1218;
+    --surface: #111b23;
+    --surface-2: #16222c;
+    --field: #0d171e;
+    --border: #223341;
+    --border-strong: #31485a;
+    --text: #e7eff5;
+    --text-2: #b3c2cd;
+    --text-3: #8ea0ad;
+    --accent: #2db4ca;
+    --accent-hover: #58c9dc;
+    --accent-ink: #62d3e5;
+    --accent-soft: rgba(45, 180, 202, 0.15);
+    --on-accent: #05222a;
+    --ok-ink: #62d59f;
+    --ok-bg: rgba(48, 165, 108, 0.16);
+    --ok-line: rgba(48, 165, 108, 0.4);
+    --info-ink: #82b4f6;
+    --info-bg: rgba(66, 133, 222, 0.17);
+    --info-line: rgba(66, 133, 222, 0.4);
+    --danger-ink: #ff8f86;
+    --danger-bg: rgba(235, 87, 77, 0.16);
+    --danger-line: rgba(235, 87, 77, 0.4);
+    --shadow:
+      0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: calc(var(--bar-h) + 28px) 24px 56px;
+}
+
+#root br {
+  display: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.9rem);
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin: 28px 0 14px;
+}
+
+h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
+p {
+  margin: 0;
+}
+
+hr {
+  width: 100%;
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+label {
+  display: block;
+  color: var(--text-3);
+}
+
+/* ---------- 3. Top bar (pure CSS brand bar) ---------- */
+body::before {
+  content: "Califnco Admin";
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  height: var(--bar-h);
+  padding-left: calc(var(--gutter) + 34px);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  background:
+    linear-gradient(90deg, var(--accent), #3b82d6) left bottom / 100% 2px
+      no-repeat,
+    color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* water-drop mark */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 51;
+  top: calc(var(--bar-h) / 2 - 10px);
+  left: var(--gutter);
+  width: 20px;
+  height: 20px;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #5ad3e6, var(--accent));
+}
+
+/* theme toggle button (created in main.jsx) */
+.theme-toggle {
+  position: fixed;
+  top: calc(var(--bar-h) / 2 - 18px);
+  right: var(--gutter);
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border-strong);
+}
+
+.theme-toggle:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- 4. Form controls ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-3);
+  opacity: 0.85;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+select {
+  width: auto;
+  min-width: 200px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+select[style] {
+  padding: 10px 13px !important;
+  margin-top: 0 !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* bulk upload JSON box */
+textarea[rows] {
+  min-height: 320px;
+  padding: 14px !important;
+  font: 13.5px/1.6 var(--mono);
+}
+
+/* ---------- 5. Buttons ---------- */
+button {
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.1s,
+    box-shadow 0.15s;
+}
+
+button[style] {
+  padding: 11px 20px !important;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+:is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 6. Login page ---------- */
+body:has(#root > div > h2 + form) {
+  background:
+    radial-gradient(
+      900px 420px at 50% -10%,
+      var(--accent-soft),
+      transparent 70%
+    ),
+    var(--bg);
+}
+
+#root > div:has(> h2):has(> form) {
+  max-width: 420px !important;
+  margin: 6vh auto 0 !important;
+  padding: 32px !important;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+#root > div:has(> h2):has(> form) > h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+#root > div:has(> h2):has(> form) > h2::after {
+  content: "Sign in with your admin account to continue.";
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-3);
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+#root > div:has(> h2):has(> form) > form {
+  margin-top: 24px;
+}
+
+#root > div:has(> h2):has(> form) button {
+  width: 100%;
+  padding: 12px 18px;
+}
+
+/* ---------- 7. Page wrappers ---------- */
+/* inline paddings from the JSX are reset, spacing comes from #root */
+#root div[style*="padding"] {
+  padding: 0 !important;
+}
+
+/* "Back to Dashboard" wrapper */
+#root div:has(> button:first-child + div) > button:first-child {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 8px 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+#root div:has(> button:first-child + div) > button:first-child::before {
+  content: "\2190";
+  margin-right: 8px;
+}
+
+#root
+  div:has(> button:first-child + div)
+  > button:first-child:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* ---------- 8. Dashboard ---------- */
+#root div[style]:has(> h1 + button) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+#root div[style]:has(> h1 + button) > :is(h1, h2, p) {
+  grid-column: 1 / -1;
+}
+
+#root div[style]:has(> h1 + button) > h1 {
+  margin: 0;
+}
+
+#root div[style]:has(> h1 + button) > h2 {
+  margin: 14px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+/* navigation tiles */
+#root div:has(> h1 + button) > button {
+  --tile: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 96px;
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--tile);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#root div:has(> h1 + button) > button::after {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+#root div:has(> h1 + button) > button:nth-of-type(1)::after {
+  content: "View orders and update their status";
+}
+#root div:has(> h1 + button) > button:nth-of-type(2) {
+  --tile: #3b82d6;
+}
+#root div:has(> h1 + button) > button:nth-of-type(2)::after {
+  content: "Add, edit and delete products";
+}
+#root div:has(> h1 + button) > button:nth-of-type(3) {
+  --tile: #d9962b;
+}
+#root div:has(> h1 + button) > button:nth-of-type(3)::after {
+  content: "Handle service bookings";
+}
+#root div:has(> h1 + button) > button:nth-of-type(4) {
+  --tile: #7c5bd6;
+}
+#root div:has(> h1 + button) > button:nth-of-type(4)::after {
+  content: "Import products from JSON";
+}
+
+#root div:has(> h1 + button) > button:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--tile);
+  transform: translateY(-2px);
+}
+
+/* ---------- 9. Cards (dealer / product / order / service) ---------- */
+#root div[style]:has(> h3) {
+  display: grid;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 20px !important;
+  overflow-wrap: anywhere;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow);
+}
+
+#root div[style]:has(> h3) > h3 {
+  margin-bottom: 4px;
+}
+
+#root div[style]:has(> h3) p > :is(strong, b) {
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+#root div[style]:has(> h3) > select {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+#root div[style]:has(> h3) > label {
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+#root div[style]:has(> h3) > label strong {
+  font-weight: 600;
+}
+
+/* cards with action buttons (dealer, product): two buttons side by side */
+#root div[style]:has(> h3):has(> button) {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+}
+
+#root div[style]:has(> h3):has(> button) > :not(button) {
+  grid-column: 1 / -1;
+}
+
+#root div[style]:has(> h3) > button {
+  margin-top: 10px;
+  padding: 9px 12px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+#root div[style]:has(> h3) > button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* last button = Delete / Reject */
+#root div[style]:has(> h3) > button:last-of-type {
+  color: var(--danger-ink);
+  background: var(--danger-bg);
+  border-color: var(--danger-line);
+}
+
+#root div[style]:has(> h3) > button:last-of-type:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger-ink) 20%, transparent);
+}
+
+/* dealer card: first button = Approve */
+#root
+  div[style]:has(> h3):has(> p:nth-of-type(5))
+  > button:nth-last-of-type(2) {
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+}
+
+#root
+  div[style]:has(> h3):has(> p:nth-of-type(5))
+  > button:nth-last-of-type(2):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ok-ink) 20%, transparent);
+}
+
+/* product image */
+#root div[style]:has(> h3) > img {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 170px;
+  padding: 10px;
+  margin-bottom: 6px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 10. Orders ---------- */
+#root div:has(> hr) > h4 {
+  margin-top: 4px;
+}
+
+/* ordered product rows */
+#root div:has(> hr) > div[style] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 4px 16px;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm) !important;
+}
+
+#root div:has(> hr) > div[style] strong {
+  display: block;
+  font-size: 0.78rem;
+}
+
+/* order type badge (Dealer / Customer) */
+#root p > span[style] {
+  display: inline-block;
+  padding: 2px 11px;
+  font-size: 0.8rem;
+  font-weight: 700 !important;
+  line-height: 1.6;
+  color: var(--ok-ink) !important;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  border-radius: 999px;
+}
+
+#root p > span[style*="21, 101, 192"],
+#root p > span[style*="#1565c0" i] {
+  color: var(--info-ink) !important;
+  background: var(--info-bg);
+  border-color: var(--info-line);
+}
+
+/* ---------- 11. List layouts ---------- */
+/* orders + service desk: responsive card grid */
+#root div[style]:has(> h2 + div[style]):not(:has(> h1)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+#root div[style]:has(> h2 + div[style]):not(:has(> h1)) > :is(h2, p) {
+  grid-column: 1 / -1;
+}
+
+#root div[style]:has(> h2 + div[style]):not(:has(> h1)) > h2 {
+  margin: 0;
+}
+
+/* product list */
+#root div:not([style]):has(> div[style] > h3) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+}
+
+/* ---------- 12. Product form ---------- */
+#root div:has(> h1) > form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#root div:has(> h1) > form > :is(textarea, input:last-of-type, button) {
+  grid-column: 1 / -1;
+}
+
+#root div:has(> h1) > form > button {
+  justify-self: start;
+}
+
+#root div:has(> h1) > h2 {
+  margin-top: 24px;
+}
+
+/* ---------- 13. Bulk upload ---------- */
+#root div[style]:has(> textarea) {
+  display: grid;
+  gap: 14px;
+}
+
+#root div[style]:has(> textarea) > h1 {
+  margin: 0;
+}
+
+#root div[style]:has(> textarea) > p {
+  color: var(--text-2);
+}
+
+#root div[style]:has(> textarea) > button {
+  justify-self: start;
+}
+
+/* ---------- 14. Small screens ---------- */
+@media (max-width: 640px) {
+  :root {
+    --bar-h: 56px;
+    --gutter: 16px;
+  }
+
+  #root {
+    padding: calc(var(--bar-h) + 18px) 16px 40px;
+  }
+
+  #root > div:has(> h2):has(> form) {
+    margin-top: 2vh !important;
+    padding: 22px !important;
+  }
+
+  #root div[style]:has(> h3) {
+    padding: 16px !important;
+  }
+
+  #root div:has(> h1) > form {
+    padding: 16px;
+  }
+
+  button,
+  select,
+  input {
+    min-height: 44px;
+  }
+
+  select {
+    width: 100%;
+  }
+
+  #root div[style]:has(> h3) > select {
+    justify-self: stretch;
+  }
+}
+
+/* ---------- 15. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

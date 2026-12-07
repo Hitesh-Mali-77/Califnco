@@ -49,6 +49,7 @@ export const registerUser = async (userData) => {
 
 export const loginUser = async (email, password) => {
   try {
+    // Step 1: Firebase Authentication
     const userCredential = await signInWithEmailAndPassword(
       auth,
       email.trim(),
@@ -57,6 +58,7 @@ export const loginUser = async (email, password) => {
 
     const user = userCredential.user;
 
+    // Step 2: Fetch user profile
     const userDoc = await getDoc(doc(db, "users", user.uid));
 
     if (!userDoc.exists()) {
@@ -65,29 +67,32 @@ export const loginUser = async (email, password) => {
 
     const profile = userDoc.data();
 
-    // Register notification token
-    try {
-      const pushToken = await registerForPushNotifications();
+    // Step 3: Register push notification in background
+    (async () => {
+      try {
+        const pushToken = await registerForPushNotifications();
 
-      if (pushToken) {
-        await setDoc(
-          doc(db, "pushTokens", user.uid),
-          {
-            userId: user.uid,
-            pushToken,
-            role: profile.role,
-            updatedAt: serverTimestamp(),
-          },
-          { merge: true },
+        if (pushToken) {
+          await setDoc(
+            doc(db, "pushTokens", user.uid),
+            {
+              userId: user.uid,
+              pushToken,
+              role: profile.role,
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true },
+          );
+        }
+      } catch (notificationError) {
+        console.log(
+          "Notification Registration Error:",
+          notificationError.message,
         );
       }
-    } catch (notificationError) {
-      console.log(
-        "Notification Registration Error:",
-        notificationError.message,
-      );
-    }
+    })();
 
+    // Return immediately without waiting for notification setup
     return {
       user,
       profile,
