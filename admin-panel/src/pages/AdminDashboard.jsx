@@ -14,7 +14,7 @@ import AdminProducts from "./AdminProducts";
 import AdminServices from "./AdminServices";
 import AdminBulkProducts from "./AdminBulkProducts";
 
-function AdminDashboard() {
+function AdminDashboard({ onLogout }) {
   const [showBulkProducts, setShowBulkProducts] = useState(false);
   const [showOrders, setShowOrders] = useState(false);
   const [showProducts, setShowProducts] = useState(false);
@@ -109,53 +109,58 @@ function AdminDashboard() {
   }
 
   return (
-    <div style={{ padding: "30px" }}>
-      <h1>Califnco Admin Dashboard</h1>
+    <>
+      <h2>Admin Dashboard</h2>
+      <button onClick={onLogout}>Logout</button>
 
-      <button onClick={() => setShowOrders(true)}>Manage Orders</button>
+      <div style={{ padding: "30px" }}>
+        <h1>Califnco Admin Dashboard</h1>
 
-      <button onClick={() => setShowProducts(true)}>Manage Products</button>
+        <button onClick={() => setShowOrders(true)}>Manage Orders</button>
 
-      <button onClick={() => setShowServices(true)}>Manage Services</button>
+        <button onClick={() => setShowProducts(true)}>Manage Products</button>
 
-      <button onClick={() => setShowBulkProducts(true)}>
-        Bulk Product Upload
-      </button>
-      <h2>Pending Dealer Applications</h2>
+        <button onClick={() => setShowServices(true)}>Manage Services</button>
 
-      {loading ? (
-        <p>Loading dealers...</p>
-      ) : dealers.length === 0 ? (
-        <p>No pending dealer applications.</p>
-      ) : (
-        dealers.map((dealer) => (
-          <div
-            key={dealer.id}
-            style={{
-              border: "1px solid #ccc",
-              padding: "15px",
-              marginBottom: "15px",
-              borderRadius: "8px",
-            }}
-          >
-            <h3>{dealer.businessName}</h3>
-            <p>Name: {dealer.name}</p>
-            <p>Email: {dealer.email}</p>
-            <p>Phone: {dealer.phone}</p>
-            <p>Address: {dealer.businessAddress}</p>
-            <p>Status: {dealer.dealerStatus}</p>
+        <button onClick={() => setShowBulkProducts(true)}>
+          Bulk Product Upload
+        </button>
+        <h2>Pending Dealer Applications</h2>
 
-            <button onClick={() => handleDealerStatus(dealer.id, "approved")}>
-              Approve
-            </button>
+        {loading ? (
+          <p>Loading dealers...</p>
+        ) : dealers.length === 0 ? (
+          <p>No pending dealer applications.</p>
+        ) : (
+          dealers.map((dealer) => (
+            <div
+              key={dealer.id}
+              style={{
+                border: "1px solid #ccc",
+                padding: "15px",
+                marginBottom: "15px",
+                borderRadius: "8px",
+              }}
+            >
+              <h3>{dealer.businessName}</h3>
+              <p>Name: {dealer.name}</p>
+              <p>Email: {dealer.email}</p>
+              <p>Phone: {dealer.phone}</p>
+              <p>Address: {dealer.businessAddress}</p>
+              <p>Status: {dealer.dealerStatus}</p>
 
-            <button onClick={() => handleDealerStatus(dealer.id, "rejected")}>
-              Reject
-            </button>
-          </div>
-        ))
-      )}
-    </div>
+              <button onClick={() => handleDealerStatus(dealer.id, "approved")}>
+                Approve
+              </button>
+
+              <button onClick={() => handleDealerStatus(dealer.id, "rejected")}>
+                Reject
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+    </>
   );
 }
 
